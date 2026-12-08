@@ -51,7 +51,7 @@ footer{background:#081936;color:#fff;padding:32px 0}.foot{display:flex;justify-c
 <header><div class="wrap nav">
 <a class="brand" href="#home"><img src="alidocs-logo.png" alt="AliDocs logo"><div><b id="brandName">AliDocs Master Academy</b><small>ORGANIZE. CONTROL. BUILD.</small></div></a>
 <button class="menu" id="mobileMenu" aria-label="Open menu">☰</button>
-<nav class="links" id="publicLinks"><a href="#courses">Courses</a><a href="#videos">Videos</a><a href="#resources">Resources</a><a href="#articles">Articles</a><a href="#about">About</a><button class="btn small" onclick="openStudentModal()">Student Registration</button><button class="btn dark small" onclick="showAdminLogin()">Admin Login</button></nav>
+<nav class="links" id="publicLinks"><a href="#courses">Courses</a><a href="#videos">Videos</a><a href="#resources">Resources</a><a href="#articles">Articles</a><a href="#about">About</a><button class="btn small" onclick="openStudentModal()">Student Registration</button></nav>
 </div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">Construction project document control</div><h1 id="heroTitle">Organize Documents.<br><span>Control Projects.</span><br>Build with Confidence.</h1><p class="lead" id="heroText">Practical learning for construction professionals who want to create, review, transmit, track, approve, distribute, revise and archive project documents with confidence.</p><div class="actions"><a class="btn" href="#courses">Explore Courses →</a><a class="btn light" href="https://www.youtube.com/@Ali79101" target="_blank" rel="noopener">▶ Visit YouTube</a></div></div>
@@ -392,7 +392,36 @@ document.getElementById('previewContent').addEventListener('contextmenu',e=>e.pr
 document.getElementById('previewModal').addEventListener('click',e=>{if(e.target.id==='previewModal')closeResourcePreview()});
 supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){showPasswordRecovery();}});
 renderPublic();
-(async()=>{try{await loadRemoteContent()}catch(e){console.error('Online content load failed:',e);toast('Website content could not be loaded. Please try again later.')}const {data:{session}}=await supabaseClient.auth.getSession();if(window.location.hash.includes('type=recovery')){showPasswordRecovery();return}if(session&&(session.user?.email||'').toLowerCase()===ADMIN_EMAIL){document.getElementById('publicView').classList.add('hidden');document.getElementById('loginView').classList.add('hidden');document.getElementById('passwordRecoveryView').classList.add('hidden');document.getElementById('adminView').classList.remove('hidden');await renderAdmin()}})();
+
+(async()=>{
+  try{
+    await loadRemoteContent()
+  }catch(e){
+    console.error('Online content load failed:',e);
+    toast('Website content could not be loaded. Please try again later.')
+  }
+
+  const {data:{session}}=await supabaseClient.auth.getSession();
+
+  if(window.location.hash.includes('type=recovery')){
+    showPasswordRecovery();
+    return
+  }
+
+  if(new URLSearchParams(window.location.search).get('admin')==='1'&&!session){
+    showAdminLogin();
+    return;
+  }
+
+  if(session&&(session.user?.email||'').toLowerCase()===ADMIN_EMAIL){
+    document.getElementById('publicView').classList.add('hidden');
+    document.getElementById('loginView').classList.add('hidden');
+    document.getElementById('passwordRecoveryView').classList.add('hidden');
+    document.getElementById('adminView').classList.remove('hidden');
+    await renderAdmin()
+  }
+})();
+
 </script>
 </body></html>
 <!-- Vercel fresh deployment -->
