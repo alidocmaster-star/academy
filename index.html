@@ -395,3 +395,4 @@ renderPublic();
 (async()=>{try{await loadRemoteContent()}catch(e){console.error('Online content load failed:',e);toast('Website content could not be loaded. Please try again later.')}const {data:{session}}=await supabaseClient.auth.getSession();if(window.location.hash.includes('type=recovery')){showPasswordRecovery();return}if(session&&(session.user?.email||'').toLowerCase()===ADMIN_EMAIL){document.getElementById('publicView').classList.add('hidden');document.getElementById('loginView').classList.add('hidden');document.getElementById('passwordRecoveryView').classList.add('hidden');document.getElementById('adminView').classList.remove('hidden');await renderAdmin()}})();
 </script>
 </body></html>
+<!-- Vercel fresh deployment -->
