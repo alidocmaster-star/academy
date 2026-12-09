@@ -51,7 +51,7 @@ footer{background:#081936;color:#fff;padding:32px 0}.foot{display:flex;justify-c
 <header><div class="wrap nav">
 <a class="brand" href="#home"><img src="alidocs-logo.png" alt="AliDocs logo"><div><b id="brandName">AliDocs Master Academy</b><small>ORGANIZE. CONTROL. BUILD.</small></div></a>
 <button class="menu" id="mobileMenu" aria-label="Open menu">☰</button>
-<nav class="links" id="publicLinks"><a href="#courses">Courses</a><a href="#videos">Videos</a><a href="#resources">Resources</a><a href="#articles">Articles</a><a href="#about">About</a><button class="btn small" onclick="openStudentModal()">Student Registration</button></nav>
+<nav class="links" id="publicLinks"><a href="#courses">Courses</a><a href="#videos">Videos</a><a href="#resources">Resources</a><a href="#articles">Articles</a><a href="#about">About</a><button class="btn small" onclick="openStudentModal()">Student Registration</button><button class="btn dark small" onclick="showAdminLogin()">Admin Login</button></nav>
 </div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">Construction project document control</div><h1 id="heroTitle">Organize Documents.<br><span>Control Projects.</span><br>Build with Confidence.</h1><p class="lead" id="heroText">Practical learning for construction professionals who want to create, review, transmit, track, approve, distribute, revise and archive project documents with confidence.</p><div class="actions"><a class="btn" href="#courses">Explore Courses →</a><a class="btn light" href="https://www.youtube.com/@Ali79101" target="_blank" rel="noopener">▶ Visit YouTube</a></div></div>
@@ -65,13 +65,11 @@ footer{background:#081936;color:#fff;padding:32px 0}.foot{display:flex;justify-c
 <footer><div class="wrap"><div class="foot"><div class="foot-brand"><img src="alidocs-logo.png" alt=""><div><b>AliDocs Master Academy</b><br><small>ORGANIZE. CONTROL. BUILD.</small></div></div><div class="foot-links"><a href="#courses">Courses</a><a href="#resources">Resources</a><a href="#articles">Articles</a><a href="https://www.youtube.com/@Ali79101" target="_blank" rel="noopener">YouTube</a></div></div><div class="copyright">© <span id="year"></span> AliDocs Master Academy. All rights reserved.</div></div></footer>
 </div>
 
-<div id="loginView" class="hidden"><div class="login-wrap"><div class="login-card"><img src="alidocs-logo.png" alt="AliDocs logo"><h1>Admin Login</h1><p>AliDocs Master Academy content management</p><div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Admin email"></div><div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></div><button class="btn" onclick="loginAdmin()">Sign in to dashboard</button><button class="btn light" onclick="requestAdminPasswordReset()" style="width:100%;margin-top:8px">Forgot / Reset Admin Password</button><button class="btn light" onclick="showPublic()" style="width:100%;margin-top:8px">Back to website</button><div class="login-hint">Secure administrator sign-in. Use your authorized academy email and Supabase password.</div></div></div></div>
-
-<div id="passwordRecoveryView" class="hidden"><div class="login-wrap"><div class="login-card"><img src="alidocs-logo.png" alt="AliDocs logo"><h1>Set New Admin Password</h1><p>Choose a new password for your academy administrator account.</p><div class="field"><label>New password</label><input id="recoveryNewPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></div><div class="field"><label>Confirm new password</label><input id="recoveryConfirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Re-enter new password"></div><button class="btn" onclick="submitRecoveredPassword()">Save New Password</button><button class="btn light" onclick="showAdminLogin()" style="width:100%;margin-top:8px">Back to Admin Login</button><div class="login-hint">Use this form after opening the password recovery email from Supabase.</div></div></div></div>
+<div id="loginView" class="hidden"><div class="login-wrap"><div class="login-card"><img src="alidocs-logo.png" alt="AliDocs logo"><h1>Admin Login</h1><p>AliDocs Master Academy content management</p><div class="field"><label>Email address</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Admin email"></div><div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></div><button class="btn" onclick="loginAdmin()">Sign in to dashboard</button><button class="btn light" onclick="showPublic()" style="width:100%;margin-top:8px">Back to website</button><div class="login-hint">Secure administrator sign-in. Use your authorized academy email and Supabase password.</div></div></div></div>
 
 <div id="adminView" class="hidden">
 <div class="admin-top"><div class="wrap"><div class="admin-brand"><img src="alidocs-logo.png" alt=""><div><b>AliDocs Admin</b><small>CONTENT MANAGEMENT DASHBOARD</small></div></div><div style="display:flex;gap:8px"><button class="btn light small" onclick="showPublic()">View Website</button><button class="btn small" onclick="logoutAdmin()">Log out</button></div></div></div>
-<div class="admin-layout"><aside class="sidebar"><div class="side-label">MANAGE CONTENT</div><button class="side-btn active" data-tab="overview" onclick="switchTab('overview',this)">▦ Overview</button><button class="side-btn" data-tab="courses" onclick="switchTab('courses',this)">▤ Courses</button><button class="side-btn" data-tab="videos" onclick="switchTab('videos',this)">▶ YouTube Videos</button><button class="side-btn" data-tab="resources" onclick="switchTab('resources',this)">⇩ Templates & Files</button><button class="side-btn" data-tab="articles" onclick="switchTab('articles',this)">✎ Articles</button><button class="side-btn" data-tab="homepage" onclick="switchTab('homepage',this)">⌂ Homepage</button><button class="side-btn" data-tab="students" onclick="switchTab('students',this)">♙ Students</button><button class="side-btn" data-tab="payments" onclick="switchTab('payments',this)">▣ Payment Requests</button><button class="side-btn" data-tab="settings" onclick="switchTab('settings',this)">⚙ Settings & Backup</button><button class="side-btn" data-tab="adminPassword" onclick="switchTab('adminPassword',this)">🔐 Reset Admin Password</button></aside><main class="admin-main" id="adminContent"></main></div>
+<div class="admin-layout"><aside class="sidebar"><div class="side-label">MANAGE CONTENT</div><button class="side-btn active" data-tab="overview" onclick="switchTab('overview',this)">▦ Overview</button><button class="side-btn" data-tab="courses" onclick="switchTab('courses',this)">▤ Courses</button><button class="side-btn" data-tab="videos" onclick="switchTab('videos',this)">▶ YouTube Videos</button><button class="side-btn" data-tab="resources" onclick="switchTab('resources',this)">⇩ Templates & Files</button><button class="side-btn" data-tab="articles" onclick="switchTab('articles',this)">✎ Articles</button><button class="side-btn" data-tab="homepage" onclick="switchTab('homepage',this)">⌂ Homepage</button><button class="side-btn" data-tab="students" onclick="switchTab('students',this)">♙ Students</button><button class="side-btn" data-tab="payments" onclick="switchTab('payments',this)">▣ Payment Requests</button><button class="side-btn" data-tab="settings" onclick="switchTab('settings',this)">⚙ Settings & Backup</button></aside><main class="admin-main" id="adminContent"></main></div>
 </div>
 
 <div class="modal-back" id="editorModal"><div class="modal"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="editorTitle">Add item</h2><button class="btn light small" onclick="closeEditor()">✕</button></div><div id="editorFields"></div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:17px"><button class="btn light" onclick="closeEditor()">Cancel</button><button class="btn" onclick="saveEditor()">Save changes</button></div></div></div>
@@ -105,6 +103,18 @@ let remoteStudents=[];
 let remotePaymentRequests=[];
 let remoteReady=false;
 const ADMIN_EMAIL='alidocmaster@gmail.com';
+
+// Send admin notification securely through the Supabase Edge Function.
+// The Edge Function uses the RESEND_API_KEY secret; never place that secret here.
+async function notifyAcademyAdmin(requestType, details){
+  const {data,error}=await supabaseClient.functions.invoke('notify-admin-request',{
+    body:{request_type:requestType,details}
+  });
+  if(error) throw error;
+  if(data?.ok===false) throw new Error(data.error||'Admin notification failed');
+  return data;
+}
+
 function loadDB(){try{const d=JSON.parse(localStorage.getItem(DBKEY));return d?{...structuredClone(defaultDB),...d,homepage:{...defaultDB.homepage,...(d.homepage||{})},settings:{...defaultDB.settings,...(d.settings||{})}}:structuredClone(defaultDB)}catch(e){return structuredClone(defaultDB)}}
 async function loadRemoteContent(){
  const {data,error}=await supabaseClient.from('academy_content').select('id,content_type,title,published,sort_order,data').order('sort_order',{ascending:false});
@@ -127,23 +137,17 @@ async function saveSiteSetting(key,value){const {error}=await supabaseClient.fro
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function safeUrl(s=''){try{let u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:'#'}catch(e){return '#'}}
 function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
-function hideAuthViews(){['publicView','loginView','adminView','passwordRecoveryView'].forEach(id=>document.getElementById(id).classList.add('hidden'))}
-function showPublic(){hideAuthViews();document.getElementById('publicView').classList.remove('hidden');window.scrollTo(0,0)}
-function showAdminLogin(){hideAuthViews();document.getElementById('loginView').classList.remove('hidden')}
-function showPasswordRecovery(){hideAuthViews();document.getElementById('passwordRecoveryView').classList.remove('hidden');window.scrollTo(0,0)}
-async function requestAdminPasswordReset(){const email=document.getElementById('loginEmail').value.trim().toLowerCase();if(email!==ADMIN_EMAIL){toast('Enter your authorized academy email first.');return}try{const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:'https://alidocmasteracadmey.vercel.app/'});if(error)throw error;toast('Password reset email requested. Check Gmail inbox and spam.')}catch(err){console.error('Password reset request failed:',err);toast(err.message||'Could not request password reset. Please wait if email limit was reached.')}}
-async function submitRecoveredPassword(){const password=document.getElementById('recoveryNewPassword').value,confirm=document.getElementById('recoveryConfirmPassword').value;if(password.length<8){toast('Password must be at least 8 characters.');return}if(password!==confirm){toast('Passwords do not match.');return}try{const {error}=await supabaseClient.auth.updateUser({password});if(error)throw error;document.getElementById('recoveryNewPassword').value='';document.getElementById('recoveryConfirmPassword').value='';toast('Password updated successfully. Please sign in.');showAdminLogin()}catch(err){console.error('Password update failed:',err);toast(err.message||'Could not update password. Request a fresh recovery link.')}}
+function showPublic(){document.getElementById('publicView').classList.remove('hidden');document.getElementById('loginView').classList.add('hidden');document.getElementById('adminView').classList.add('hidden');window.scrollTo(0,0)}
+function showAdminLogin(){document.getElementById('publicView').classList.add('hidden');document.getElementById('adminView').classList.add('hidden');document.getElementById('loginView').classList.remove('hidden')}
 async function loginAdmin(){const e=document.getElementById('loginEmail').value.trim().toLowerCase(),p=document.getElementById('loginPassword').value;const btn=document.querySelector('#loginView .login-card button.btn');if(e!==ADMIN_EMAIL){toast('This email is not authorized for academy administration.');return}if(!p){toast('Enter your password.');return}btn.disabled=true;btn.textContent='Signing in…';try{const {data,error}=await supabaseClient.auth.signInWithPassword({email:e,password:p});if(error)throw error;if((data.user?.email||'').toLowerCase()!==ADMIN_EMAIL){await supabaseClient.auth.signOut();throw new Error('This account is not authorized.')}document.getElementById('loginView').classList.add('hidden');document.getElementById('adminView').classList.remove('hidden');await renderAdmin()}catch(err){console.error('Admin sign-in failed:',err);toast(err.message==='Invalid login credentials'?'Incorrect email or password.':'Sign-in failed. Please check your details and try again.')}finally{btn.disabled=false;btn.textContent='Sign in to dashboard'}}
 async function logoutAdmin(){await supabaseClient.auth.signOut();remoteStudents=[];showPublic()}
 function switchTab(tab,el){currentTab=tab;document.querySelectorAll('.side-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));renderAdmin()}
-async function renderAdmin(){const {data:{session}}=await supabaseClient.auth.getSession();if(!session||((session.user?.email||'').toLowerCase()!==ADMIN_EMAIL)){showAdminLogin();return}try{if(!remoteReady)await loadRemoteContent()}catch(e){console.error(e);toast('Could not load online content. Check the Supabase setup and try again.');return}const root=document.getElementById('adminContent');const titles={overview:'Dashboard Overview',courses:'Course Management',videos:'YouTube Video Management',resources:'Templates & Resources',articles:'Articles & Tutorials',homepage:'Homepage Content',students:'Student Registrations',payments:'Payment Requests',settings:'Settings & Backup',adminPassword:'Reset Admin Password'};const views={overview:overviewHTML,courses:()=>listHTML('courses','Course'),videos:()=>listHTML('videos','Video'),resources:()=>listHTML('resources','Resource'),articles:()=>listHTML('articles','Article'),homepage:homepageHTML,students:studentsHTML,payments:paymentRequestsHTML,settings:settingsHTML,adminPassword:adminPasswordHTML};const content=(currentTab==='students'||currentTab==='payments')?await views[currentTab]():views[currentTab]();root.innerHTML=`<div class="admin-heading"><div><h1>${titles[currentTab]}</h1><p>Manage your AliDocs Master Academy website content.</p></div></div>`+content}
+async function renderAdmin(){const {data:{session}}=await supabaseClient.auth.getSession();if(!session||((session.user?.email||'').toLowerCase()!==ADMIN_EMAIL)){showAdminLogin();return}try{if(!remoteReady)await loadRemoteContent()}catch(e){console.error(e);toast('Could not load online content. Check the Supabase setup and try again.');return}const root=document.getElementById('adminContent');const titles={overview:'Dashboard Overview',courses:'Course Management',videos:'YouTube Video Management',resources:'Templates & Resources',articles:'Articles & Tutorials',homepage:'Homepage Content',students:'Student Registrations',payments:'Payment Requests',settings:'Settings & Backup'};const views={overview:overviewHTML,courses:()=>listHTML('courses','Course'),videos:()=>listHTML('videos','Video'),resources:()=>listHTML('resources','Resource'),articles:()=>listHTML('articles','Article'),homepage:homepageHTML,students:studentsHTML,payments:paymentRequestsHTML,settings:settingsHTML};const content=(currentTab==='students'||currentTab==='payments')?await views[currentTab]():views[currentTab]();root.innerHTML=`<div class="admin-heading"><div><h1>${titles[currentTab]}</h1><p>Manage your AliDocs Master Academy website content.</p></div></div>`+content}
 function overviewHTML(){return `<div class="stats"><div class="stat"><small>Published courses</small><b>${db.courses.filter(x=>x.published).length}</b></div><div class="stat"><small>Published videos</small><b>${db.videos.filter(x=>x.published).length}</b></div><div class="stat"><small>Resources</small><b>${db.resources.length}</b></div><div class="stat"><small>Registrations</small><b>${remoteStudents.length}</b></div></div><div class="panel"><h2>Welcome to your content dashboard</h2><p style="font-size:13px;color:var(--muted)">Your academy content is managed online through Supabase. Changes are shared across devices and visitors.</p><div class="notice" style="background:#eaf7f1;color:#176044">Connected to your online academy database. Courses, videos, articles and homepage content are stored in Supabase.</div><button class="btn" onclick="switchTab('courses')">Manage Courses →</button></div><div class="panel"><h2>Quick actions</h2><div class="toolbar"><button class="btn" onclick="openEditor('courses')">＋ Add Course</button><button class="btn" onclick="openEditor('videos')">＋ Add YouTube Video</button><button class="btn" onclick="openEditor('resources')">＋ Add Resource</button><button class="btn" onclick="openEditor('articles')">＋ Write Article</button></div></div>`}
 function listHTML(type,label){let arr=db[type]||[];let rows=arr.map(x=>`<tr><td><b>${esc(x.title)}</b><div class="meta">${esc(x.category||x.duration||x.fileName||'')}</div></td><td>${esc((x.description||x.excerpt||'').slice(0,105))}${(x.description||x.excerpt||'').length>105?'…':''}</td><td>${type==='resources'?(x.access_type==='paid'?`<span class="locked-tag">PAID · SAR ${esc(x.price||0)}</span>`:'<span class="free-tag">FREE</span>'):'—'}</td><td>${x.published?'<span class="student-state">Published</span>':'<span style="color:#a07818">Draft</span>'}</td><td class="actions-cell"><button class="btn light small" onclick="editItem('${type}','${x.id}')">Edit</button><button class="btn danger small" onclick="deleteItem('${type}','${x.id}')">Delete</button></td></tr>`).join('');return `<div class="panel"><div class="toolbar"><input id="tableSearch" placeholder="Search ${label.toLowerCase()}s…" oninput="filterTable()"><button class="btn" onclick="openEditor('${type}')">＋ Add ${label}</button></div><div class="table-wrap"><table id="dataTable"><thead><tr><th>Title</th><th>Description</th><th>Access / Price</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows||'<tr><td colspan="5">No items yet. Add your first item.</td></tr>'}</tbody></table></div></div>`}
 function filterTable(){let q=document.getElementById('tableSearch').value.toLowerCase();document.querySelectorAll('#dataTable tbody tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
 function homepageHTML(){return `<div class="panel"><h2>Hero section</h2><div class="field"><label>Main heading (HTML line breaks and span allowed)</label><textarea id="hpTitle">${esc(db.homepage.title)}</textarea></div><div class="field"><label>Introductory text</label><textarea id="hpText">${esc(db.homepage.text)}</textarea></div><h2 style="margin-top:22px">About section</h2><div class="field"><label>About heading</label><input id="aboutTitle" value="${esc(db.homepage.aboutTitle)}"></div><div class="field"><label>About text</label><textarea id="aboutText">${esc(db.homepage.aboutText)}</textarea></div><button class="btn" onclick="saveHomepage()">Save Homepage Content</button><div class="notice">The academy logo is currently the uploaded logo file in the assets folder. Replace that image file in the website package to change the logo.</div></div>`}
 async function studentsHTML(){const {data,error}=await supabaseClient.from('student_registrations').select('id,full_name,email,area_of_interest,message,created_at').order('created_at',{ascending:false});if(error){console.error('Could not load registrations:',error);return `<div class="panel"><div class="notice">Could not load student registrations. Check the administrator SELECT policy in Supabase.</div><button class="btn" onclick="renderAdmin()">Try again</button></div>`}remoteStudents=data||[];let rows=remoteStudents.map(s=>`<tr><td><b>${esc(s.full_name)}</b><div class="meta">${esc(s.email)}</div></td><td>${esc(s.area_of_interest||'—')}</td><td>${esc(s.message||'—')}</td><td>${esc(s.created_at?new Date(s.created_at).toLocaleString():'—')}</td></tr>`).join('');return `<div class="panel"><div class="toolbar"><b>${remoteStudents.length} registrations</b><button class="btn light" onclick="exportStudents()">Export CSV</button><button class="btn" onclick="renderAdmin()">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Student</th><th>Interest</th><th>Message</th><th>Date</th></tr></thead><tbody>${rows||'<tr><td colspan="4">No student registrations yet.</td></tr>'}</tbody></table></div></div>`}
-function adminPasswordHTML(){return `<div class="panel"><h2>Change administrator password</h2><p style="font-size:13px;color:var(--muted)">You must already be signed in to the administrator dashboard to change your password here.</p><div class="field"><label>New password (minimum 8 characters)</label><input id="adminNewPassword" type="password" autocomplete="new-password" minlength="8"></div><div class="field"><label>Confirm new password</label><input id="adminConfirmPassword" type="password" autocomplete="new-password" minlength="8"></div><button class="btn" onclick="saveAdminPassword()">Update Admin Password</button></div><div class="panel"><h2>Forgot password?</h2><p style="font-size:13px;color:var(--muted)">If you cannot sign in, use the Forgot / Reset Admin Password button on the login page and follow the email link.</p></div>`}
-async function saveAdminPassword(){const password=document.getElementById('adminNewPassword').value,confirm=document.getElementById('adminConfirmPassword').value;if(password.length<8){toast('Password must be at least 8 characters.');return}if(password!==confirm){toast('Passwords do not match.');return}try{const {error}=await supabaseClient.auth.updateUser({password});if(error)throw error;document.getElementById('adminNewPassword').value='';document.getElementById('adminConfirmPassword').value='';toast('Administrator password changed successfully.')}catch(err){console.error('Admin password change failed:',err);toast(err.message||'Could not change administrator password.')}}
 function settingsHTML(){return `<div class="panel"><h2>Academy settings</h2><div class="field"><label>YouTube channel URL</label><input id="channelUrl" value="${esc(db.settings.channel)}"></div><div class="field"><label>Academy name</label><input id="academyName" value="${esc(db.settings.academy)}"></div><div class="field"><label>Bank transfer payment instructions</label><textarea id="bankDetails">${esc(db.settings.bankDetails||"")}</textarea></div><div class="field"><label>STC Pay payment instructions</label><textarea id="stcPayDetails">${esc(db.settings.stcPayDetails||"")}</textarea></div><button class="btn" onclick="saveSettings()">Save Settings</button></div><div class="panel"><h2>Online database backup</h2><p style="font-size:13px;color:var(--muted)">Export the content currently loaded from Supabase as a JSON backup.</p><div class="toolbar"><button class="btn" onclick="exportBackup()">↓ Export JSON Backup</button></div><div class="notice">Keep backup files safe. They may contain student names, email addresses and registration messages.</div></div><div class="panel"><h2>Move existing browser content to Supabase</h2><p style="font-size:13px;color:var(--muted)">If you added content before this upgrade, transfer the content from this browser to the online database once. This does not delete the browser copy.</p><button class="btn" onclick="migrateLocalContent()">↑ Migrate existing content</button></div><div class="panel"><h2>Administrator access</h2><p style="font-size:13px;color:var(--muted)">Administrator sign-in is handled by Supabase Authentication. Student registration access is additionally restricted by Supabase Row Level Security.</p></div>`}
 function openEditor(type,id=null){editorType=type;editorId=id;let item=id?(db[type]||[]).find(x=>x.id===id):{};const fields={
 courses:[['title','Course title','text',true],['category','Level / category','text'],['duration','Duration / format','text'],['description','Description','textarea'],['link','Course link (optional)','url'],['published','Publish now','checkbox']],
@@ -207,9 +211,16 @@ async function registerStudent(){
  try{
   const {error}=await supabaseClient.from('student_registrations').insert([{full_name:name,email:email,area_of_interest:interest,message:message||null}]);
   if(error)throw error;
+  let emailSent=true;
+  try{
+    await notifyAcademyAdmin('Student / Academy Registration',{
+      student_name:name,student_email:email,area_of_interest:interest,message:message||'—',
+      submitted_at:new Date().toISOString()
+    });
+  }catch(mailError){emailSent=false;console.error('Admin email notification failed:',mailError)}
   closeStudentModal();
   ['studentName','studentEmail','studentMessage'].forEach(id=>document.getElementById(id).value='');
-  toast('Thank you. Your registration has been submitted successfully.');
+  toast(emailSent?'Registration submitted. Admin notification sent.':'Registration saved, but admin email failed. Please check the Edge Function setup.');
  }catch(error){
   console.error('Student registration failed:',error);
   toast(error.message==='Failed to fetch'?'Could not connect. Check your internet connection and try again.':'Registration could not be submitted. Please try again.');
@@ -243,8 +254,17 @@ async function submitPaymentRequest(){
   if(uploadError)throw uploadError;
   const {error}=await supabaseClient.from('academy_payment_requests').insert([{student_name:name,student_email:email,item_id:String(item.id),item_type:'resources',item_title:item.title,amount:Number(item.price),payment_method:method,transaction_reference:reference,receipt_path:receiptPath,status:'pending'}]);
   if(error){await supabaseClient.storage.from('academy-payment-proofs').remove([receiptPath]);throw error}
+  let emailSent=true;
+  try{
+    await notifyAcademyAdmin('Paid Resource / Template Access Request',{
+      student_name:name,student_email:email,item_title:item.title,item_type:'resources',
+      amount:Number(item.price||0),currency:'SAR',payment_method:method,
+      transaction_reference:reference,receipt_path:receiptPath,status:'pending',
+      submitted_at:new Date().toISOString()
+    });
+  }catch(mailError){emailSent=false;console.error('Admin email notification failed:',mailError)}
   closePaymentModal();['payStudentName','payStudentEmail','payReference'].forEach(id=>document.getElementById(id).value='');document.getElementById('payReceipt').value='';
-  toast('Payment request submitted. Access will be provided after approval.');
+  toast(emailSent?'Payment request submitted. Admin notification sent.':'Payment request saved, but admin email failed. Please check the Edge Function setup. Access remains pending approval.');
  }catch(e){console.error(e);toast('Could not submit payment request: '+(e.message||'Please try again.'))}
  finally{btn.disabled=false;btn.textContent='Submit Payment Request'}
 }
@@ -390,38 +410,7 @@ document.getElementById('studentModal').addEventListener('click',e=>{if(e.target
 document.getElementById('paymentModal').addEventListener('click',e=>{if(e.target.id==='paymentModal')closePaymentModal()});
 document.getElementById('previewContent').addEventListener('contextmenu',e=>e.preventDefault());
 document.getElementById('previewModal').addEventListener('click',e=>{if(e.target.id==='previewModal')closeResourcePreview()});
-supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){showPasswordRecovery();}});
 renderPublic();
-
-(async()=>{
-  try{
-    await loadRemoteContent()
-  }catch(e){
-    console.error('Online content load failed:',e);
-    toast('Website content could not be loaded. Please try again later.')
-  }
-
-  const {data:{session}}=await supabaseClient.auth.getSession();
-
-  if(window.location.hash.includes('type=recovery')){
-    showPasswordRecovery();
-    return
-  }
-
-  if(new URLSearchParams(window.location.search).get('admin')==='1'&&!session){
-    showAdminLogin();
-    return;
-  }
-
-  if(session&&(session.user?.email||'').toLowerCase()===ADMIN_EMAIL){
-    document.getElementById('publicView').classList.add('hidden');
-    document.getElementById('loginView').classList.add('hidden');
-    document.getElementById('passwordRecoveryView').classList.add('hidden');
-    document.getElementById('adminView').classList.remove('hidden');
-    await renderAdmin()
-  }
-})();
-
+(async()=>{try{await loadRemoteContent()}catch(e){console.error('Online content load failed:',e);toast('Website content could not be loaded. Please try again later.')}const {data:{session}}=await supabaseClient.auth.getSession();if(session&&(session.user?.email||'').toLowerCase()===ADMIN_EMAIL){document.getElementById('publicView').classList.add('hidden');document.getElementById('loginView').classList.add('hidden');document.getElementById('adminView').classList.remove('hidden');await renderAdmin()}})();
 </script>
 </body></html>
-<!-- Vercel fresh deployment -->
